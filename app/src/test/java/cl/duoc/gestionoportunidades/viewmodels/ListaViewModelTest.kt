@@ -2,6 +2,7 @@ package cl.duoc.gestionoportunidades.viewmodels
 
 import android.app.Application
 import cl.duoc.gestionoportunidades.data.model.Oportunidad
+import cl.duoc.gestionoportunidades.repository.AuthRepository
 import cl.duoc.gestionoportunidades.repository.OportunidadRepository
 import cl.duoc.gestionoportunidades.util.ReglaDispatcherPrincipal
 import cl.duoc.gestionoportunidades.util.oportunidadDePrueba
@@ -27,6 +28,7 @@ class ListaViewModelTest {
 
     private val app: Application = mockk(relaxed = true)
     private val repo: OportunidadRepository = mockk(relaxed = true)
+    private val auth: AuthRepository = mockk(relaxed = true)
     private val hoy = LocalDate.now()
 
     private val feria = oportunidadDePrueba(id = 1, nombre = "Feria laboral", prioridad = "Baja", fechaEvento = hoy.plusDays(5))
@@ -71,7 +73,7 @@ class ListaViewModelTest {
 
     @Test
     fun elViewModelAplicaLosFiltrosElegidos() = runTest(regla.dispatcher) {
-        val vm = ListaViewModel(app, repo)
+        val vm = ListaViewModel(app, repo, auth)
         backgroundScope.launch { vm.estado.collect {} }
 
         vm.onPrioridad("Alta")
@@ -83,7 +85,7 @@ class ListaViewModelTest {
 
     @Test
     fun tocarDosVecesElMismoFiltro_loDesactiva() = runTest(regla.dispatcher) {
-        val vm = ListaViewModel(app, repo)
+        val vm = ListaViewModel(app, repo, auth)
         backgroundScope.launch { vm.estado.collect {} }
 
         vm.onEstado("Propuesta enviada")
@@ -96,7 +98,7 @@ class ListaViewModelTest {
 
     @Test
     fun limpiar_quitaFiltrosPeroMantieneTextoYOrden() = runTest(regla.dispatcher) {
-        val vm = ListaViewModel(app, repo)
+        val vm = ListaViewModel(app, repo, auth)
         backgroundScope.launch { vm.estado.collect {} }
         vm.onTexto("feria")
         vm.onOrden(Orden.PRIORIDAD)

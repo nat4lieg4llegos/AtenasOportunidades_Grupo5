@@ -87,7 +87,9 @@ fun ListaScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = alNueva) { Icon(Icons.Filled.Add, contentDescription = "Nueva oportunidad") }
+            if (vm.puedeCrear) {
+                FloatingActionButton(onClick = alNueva) { Icon(Icons.Filled.Add, contentDescription = "Nueva oportunidad") }
+            }
         }
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {

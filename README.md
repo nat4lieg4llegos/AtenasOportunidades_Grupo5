@@ -17,6 +17,7 @@ Hoy el equipo comercial busca oportunidades a mano en redes sociales y sitios we
 
 ## Funcionalidades
 - **Inicio de sesión** con cuentas ficticias, validación por campo y sesión que se mantiene al reabrir la app.
+- **Tres perfiles con permisos distintos** (ver la tabla de perfiles más abajo).
 - **Panel de inicio** con indicadores animados (total, eventos próximos, seguimientos atrasados y confirmadas) y alertas de gestión.
 - **Registro y edición de oportunidades** con todos los datos del caso: evento, organización, tipo, fuente, fechas, horario, comuna, región, público, prioridad, potencial, estado, responsable, contacto, condiciones, costo y observaciones.
 - **Validación por campo** con ícono, mensaje específico y reglas de negocio (por ejemplo, rechaza el 31/02 y "Propuesta enviada" exige un contacto registrado).
@@ -81,6 +82,16 @@ Si el servidor no está levantado, la app funciona igual, solo que no sincroniza
 5. Entrar con una de estas cuentas ficticias:
    - `ejecutivo` / `Atenas2026`
    - `supervisor` / `Atenas2026`
+   - `marketing` / `Atenas2026`
+
+#### Perfiles y permisos
+| Perfil | Usuario | Crear y editar | Cambiar estado | Eliminar | Registrar seguimiento |
+|---|---|---|---|---|---|
+| Ejecutivo comercial | `ejecutivo` | Sí | Sí | No | Sí |
+| Supervisor comercial | `supervisor` | Sí | Sí | Sí | Sí |
+| Equipo de marketing | `marketing` | No | No | No | Sí |
+
+Los permisos están en `data/model/Perfil.kt`. La pantalla oculta los botones que el perfil no puede usar, y el ViewModel vuelve a revisar el permiso antes de eliminar o cambiar el estado.
 6. Para ver la API externa: en el inicio, botón **Feriados en Chile (API externa)**. El emulador necesita internet.
 
 La primera vez se cargan 3 oportunidades de ejemplo con fechas relativas a hoy, para que se vean las alertas.
@@ -117,7 +128,7 @@ La firma está configurada en `app/build.gradle.kts`, en el bloque `signingConfi
 ## Pruebas
 | Tipo | Dónde | Cantidad | Resultado |
 |---|---|---|---|
-| Unitarias (JUnit 4 + MockK + coroutines-test) | `app/src/test/` | 95 | 95 pasan |
+| Unitarias (JUnit 4 + MockK + coroutines-test) | `app/src/test/` | 102 | 102 pasan |
 | De pantalla (Compose UI Test) | `app/src/androidTest/` | 4 | 4 pasan |
 | Del microservicio (JUnit 5 + MockMvc) | `atenas-api/src/test/` | 6 | 6 pasan |
 
@@ -126,6 +137,7 @@ La firma está configurada en `app/build.gradle.kts`, en el bloque `signingConfi
 Qué se prueba:
 - **Repositorios:** `OportunidadRepository` (guardar, editar, eliminar, sincronizar, qué pasa cuando el servidor falla), `AuthRepository` (login correcto e incorrecto, sesión) y `FeriadoRepository` (conversión de la respuesta, fechas inválidas, próximo feriado). La API y la base de datos se simulan con **MockK**.
 - **ViewModels:** los 8 ViewModels, con sus estados de carga, error y éxito.
+- **Perfiles:** `PerfilTest` revisa los permisos de cada perfil, y `DetalleViewModelTest` comprueba que el ejecutivo no puede eliminar y que marketing no puede cambiar el estado ni eliminar.
 - **Validaciones:** reglas de los formularios (campos vacíos, fechas imposibles, correo, teléfono, horario, reglas de estado).
 - **Pantallas:** el login muestra los errores cuando los campos están vacíos, y la pantalla de feriados muestra la lista y el próximo feriado, o el mensaje de error con el botón "Reintentar" cuando no hay conexión.
 

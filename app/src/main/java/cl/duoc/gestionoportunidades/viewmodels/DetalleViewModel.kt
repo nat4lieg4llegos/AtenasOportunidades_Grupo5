@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.duoc.gestionoportunidades.data.model.Oportunidad
+import cl.duoc.gestionoportunidades.data.model.Perfil
 import cl.duoc.gestionoportunidades.data.model.Seguimiento
 import cl.duoc.gestionoportunidades.di.AppContainer
 import cl.duoc.gestionoportunidades.repository.AuthRepository
@@ -21,7 +22,8 @@ data class DetalleUiState(
     val seguimientos: List<Seguimiento> = emptyList(),
     val cargando: Boolean = true,
     val eliminada: Boolean = false,
-    val mensaje: String? = null
+    val mensaje: String? = null,
+    val permisos: Perfil = Perfil.MARKETING
 )
 
 class DetalleViewModel @JvmOverloads constructor(
@@ -33,6 +35,10 @@ class DetalleViewModel @JvmOverloads constructor(
     private val _estado = MutableStateFlow(DetalleUiState())
     val estado: StateFlow<DetalleUiState> = _estado.asStateFlow()
     private var observacion: Job? = null
+
+    init {
+        _estado.update { it.copy(permisos = Perfil.desde(auth.usuarioActual()?.perfil)) }
+    }
 
     fun cargar(id: Long) {
         if (observacion != null) return
@@ -47,6 +53,7 @@ class DetalleViewModel @JvmOverloads constructor(
     }
 
     fun cambiarEstado(nuevo: String) {
+        if (!_estado.value.permisos.puedeCambiarEstado) return
         val o = _estado.value.oportunidad ?: return
         viewModelScope.launch {
             repo.cambiarEstado(o, nuevo, responsable = auth.usuarioActual()?.nombre ?: o.responsable)
@@ -55,6 +62,7 @@ class DetalleViewModel @JvmOverloads constructor(
     }
 
     fun eliminar() {
+        if (!_estado.value.permisos.puedeEliminar) return
         val o = _estado.value.oportunidad ?: return
         viewModelScope.launch {
             _estado.update { it.copy(eliminada = true) }

@@ -4,7 +4,9 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cl.duoc.gestionoportunidades.data.model.Oportunidad
+import cl.duoc.gestionoportunidades.data.model.Perfil
 import cl.duoc.gestionoportunidades.di.AppContainer
+import cl.duoc.gestionoportunidades.repository.AuthRepository
 import cl.duoc.gestionoportunidades.repository.OportunidadRepository
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,7 +40,8 @@ data class ListaUiState(
 
 class ListaViewModel @JvmOverloads constructor(
     app: Application,
-    private val repo: OportunidadRepository = AppContainer.oportunidades(app)
+    private val repo: OportunidadRepository = AppContainer.oportunidades(app),
+    private val auth: AuthRepository = AppContainer.auth(app)
 ) : AndroidViewModel(app) {
     private val filtros = MutableStateFlow(Filtros())
 
@@ -49,6 +52,8 @@ class ListaViewModel @JvmOverloads constructor(
     init {
         viewModelScope.launch { repo.refrescar() }
     }
+
+    val puedeCrear: Boolean get() = Perfil.desde(auth.usuarioActual()?.perfil).puedeCrear
 
     fun onTexto(v: String) = filtros.update { it.copy(texto = v) }
     fun onEstado(v: String?) = filtros.update { it.copy(estado = if (it.estado == v) null else v) }

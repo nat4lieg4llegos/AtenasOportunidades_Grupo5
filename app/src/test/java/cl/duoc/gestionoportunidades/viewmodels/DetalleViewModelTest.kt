@@ -6,6 +6,8 @@ import cl.duoc.gestionoportunidades.repository.AuthRepository
 import cl.duoc.gestionoportunidades.repository.OportunidadRepository
 import cl.duoc.gestionoportunidades.util.ReglaDispatcherPrincipal
 import cl.duoc.gestionoportunidades.util.USUARIO_DEMO
+import cl.duoc.gestionoportunidades.util.USUARIO_MARKETING
+import cl.duoc.gestionoportunidades.util.USUARIO_SUPERVISOR
 import cl.duoc.gestionoportunidades.util.oportunidadDePrueba
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -87,7 +89,8 @@ class DetalleViewModelTest {
     }
 
     @Test
-    fun eliminar_marcaLaFichaComoEliminada() {
+    fun supervisorPuedeEliminar_marcaLaFichaComoEliminada() {
+        every { auth.usuarioActual() } returns USUARIO_SUPERVISOR
         val vm = DetalleViewModel(app, repo, auth)
         vm.cargar(1)
 
@@ -95,6 +98,30 @@ class DetalleViewModelTest {
 
         assertTrue(vm.estado.value.eliminada)
         coVerify { repo.eliminar(oportunidad) }
+    }
+
+    @Test
+    fun ejecutivoNoPuedeEliminar() {
+        val vm = DetalleViewModel(app, repo, auth)
+        vm.cargar(1)
+
+        vm.eliminar()
+
+        assertFalse(vm.estado.value.eliminada)
+        coVerify(exactly = 0) { repo.eliminar(any()) }
+    }
+
+    @Test
+    fun marketingNoPuedeCambiarEstadoNiEliminar() {
+        every { auth.usuarioActual() } returns USUARIO_MARKETING
+        val vm = DetalleViewModel(app, repo, auth)
+        vm.cargar(1)
+
+        vm.cambiarEstado("Contacto realizado")
+        vm.eliminar()
+
+        coVerify(exactly = 0) { repo.cambiarEstado(any(), any(), any()) }
+        coVerify(exactly = 0) { repo.eliminar(any()) }
     }
 
     @Test

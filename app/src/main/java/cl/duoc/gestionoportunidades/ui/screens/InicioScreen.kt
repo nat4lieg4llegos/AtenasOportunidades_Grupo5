@@ -93,11 +93,13 @@ fun InicioScreen(
             )
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = alNueva,
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("Nueva oportunidad") }
-            )
+            if (estado.usuario?.permisos?.puedeCrear == true) {
+                ExtendedFloatingActionButton(
+                    onClick = alNueva,
+                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    text = { Text("Nueva oportunidad") }
+                )
+            }
         }
     ) { padding ->
         LazyColumn(
@@ -116,6 +118,13 @@ fun InicioScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
+                            if (estado.usuario?.permisos?.puedeCrear == false) {
+                                Text(
+                                    "Perfil de consulta: puedes revisar oportunidades y registrar seguimientos.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
                         }
                     }
                 }

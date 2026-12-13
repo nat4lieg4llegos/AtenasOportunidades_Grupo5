@@ -137,8 +137,12 @@ fun DetalleScreen(
                 navigationIcon = { IconButton(onClick = alVolver) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver") } },
                 actions = {
                     if (estado.oportunidad != null) {
-                        IconButton(onClick = { alEditar(id) }) { Icon(Icons.Filled.Edit, contentDescription = "Editar") }
-                        IconButton(onClick = { confirmarEliminar = true }) { Icon(Icons.Filled.Delete, contentDescription = "Eliminar") }
+                        if (estado.permisos.puedeEditar) {
+                            IconButton(onClick = { alEditar(id) }) { Icon(Icons.Filled.Edit, contentDescription = "Editar") }
+                        }
+                        if (estado.permisos.puedeEliminar) {
+                            IconButton(onClick = { confirmarEliminar = true }) { Icon(Icons.Filled.Delete, contentDescription = "Eliminar") }
+                        }
                     }
                 }
             )
@@ -156,7 +160,7 @@ fun DetalleScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                item { Encabezado(o, alCambiarEstado = vm::cambiarEstado) }
+                item { Encabezado(o, puedeCambiarEstado = estado.permisos.puedeCambiarEstado, alCambiarEstado = vm::cambiarEstado) }
                 item { FotoEvento(o.fotoRuta) }
                 item {
                     Seccion("Evento", Icons.Filled.Place) {
@@ -250,7 +254,7 @@ fun DetalleScreen(
 }
 
 @Composable
-private fun Encabezado(o: Oportunidad, alCambiarEstado: (String) -> Unit) {
+private fun Encabezado(o: Oportunidad, puedeCambiarEstado: Boolean, alCambiarEstado: (String) -> Unit) {
     var menu by remember { mutableStateOf(false) }
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -260,7 +264,7 @@ private fun Encabezado(o: Oportunidad, alCambiarEstado: (String) -> Unit) {
                 EtiquetaEstado(o.estado)
                 EtiquetaPrioridad(o.prioridad)
             }
-            Box {
+            if (puedeCambiarEstado) Box {
                 OutlinedButton(onClick = { menu = true }) {
                     Text("Cambiar estado")
                     Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null)

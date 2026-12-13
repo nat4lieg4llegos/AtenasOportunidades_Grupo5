@@ -28,6 +28,14 @@ class AuthRepositoryTest {
     }
 
     @Test
+    fun cuentaDeMarketing_ingresaConSuPerfil() {
+        val usuario = repo.iniciarSesion("marketing", "Atenas2026")
+
+        assertEquals("Marketing Demo", usuario?.nombre)
+        assertEquals("Equipo de marketing", usuario?.perfil)
+    }
+
+    @Test
     fun claveIncorrecta_noGuardaSesion() {
         assertNull(repo.iniciarSesion("ejecutivo", "OtraClave99"))
         verify(exactly = 0) { sesion.guardar(any()) }

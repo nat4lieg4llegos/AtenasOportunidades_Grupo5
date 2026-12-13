@@ -6,6 +6,8 @@ import cl.duoc.gestionoportunidades.data.model.Usuario
 import java.time.LocalDate
 
 val USUARIO_DEMO = Usuario("ejecutivo", "Ejecutiva Demo", "Ejecutivo comercial", "Santiago Sur")
+val USUARIO_SUPERVISOR = Usuario("supervisor", "Supervisor Demo", "Supervisor comercial", "Región Metropolitana")
+val USUARIO_MARKETING = Usuario("marketing", "Marketing Demo", "Equipo de marketing", "Región Metropolitana")
 
 fun oportunidadDePrueba(
     id: Long = 1,

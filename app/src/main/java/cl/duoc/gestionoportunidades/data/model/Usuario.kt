@@ -5,4 +5,6 @@ data class Usuario(
     val nombre: String,
     val perfil: String,
     val zona: String
-)
+) {
+    val permisos: Perfil get() = Perfil.desde(perfil)
+}
