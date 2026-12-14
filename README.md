@@ -160,7 +160,7 @@ La firma está configurada en `app/build.gradle.kts`, en el bloque `signingConfi
 | Microservicio de oportunidades (JUnit 5 + MockMvc) | `atenas-api/src/test/` | 6 | 6 pasan |
 | Microservicio de usuarios (JUnit 5 + MockMvc) | `usuarios-api/src/test/` | 11 | 11 pasan |
 
-**Cobertura de la lógica:** 91 % de líneas en total (repository 100 %, viewmodels 88 %).
+**Cobertura de la lógica (líneas):** repository 100 %, viewmodels 91 % y validacion 97 %. La interfaz (`ui/`) no entra en este número porque se prueba con las pruebas de pantalla.
 
 Qué se prueba:
 - **Repositorios:** `OportunidadRepository` (guardar, editar, eliminar, sincronizar, qué pasa cuando el servidor falla), `AuthRepository` (login con y sin servidor, registro, recuperación, perfil, roles y errores del servidor) y `FeriadoRepository` (conversión de la respuesta, fechas inválidas, próximo feriado). La API y la base de datos se simulan con **MockK**.
