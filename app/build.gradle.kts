@@ -13,8 +13,8 @@ android {
         applicationId = "cl.duoc.gestionoportunidades"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "4.0-EP4"
+        versionCode = 5
+        versionName = "5.0-EFT"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -25,8 +25,10 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -45,6 +47,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,17 +73,24 @@ fun InicioScreen(
     alNueva: () -> Unit,
     alAbrir: (Long) -> Unit,
     alVerFeriados: () -> Unit,
+    alVerPerfil: () -> Unit,
+    alVerUsuarios: () -> Unit,
     alCerrarSesion: () -> Unit,
     vm: InicioViewModel = viewModel()
 ) {
     val estado by vm.estado.collectAsStateWithLifecycle()
     var confirmarSalida by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { vm.refrescarUsuario() }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Agencia Atenas") },
                 actions = {
+                    if (estado.usuario?.permisos?.puedeGestionarUsuarios == true) {
+                        IconButton(onClick = alVerUsuarios) { Icon(Icons.Filled.Settings, contentDescription = "Usuarios y roles") }
+                    }
+                    IconButton(onClick = alVerPerfil) { Icon(Icons.Filled.Person, contentDescription = "Mi perfil") }
                     IconButton(onClick = { confirmarSalida = true }) {
                         Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Cerrar sesión")
                     }

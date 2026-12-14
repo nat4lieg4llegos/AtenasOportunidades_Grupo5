@@ -23,7 +23,7 @@ class LoginScreenTest {
         var ingreso = false
         compose.setContent {
             GestionOportunidadesTheme {
-                LoginScreen(alIngresar = { ingreso = true })
+                LoginScreen(alIngresar = { ingreso = true }, alRegistrarse = {}, alRecuperar = {})
             }
         }
 

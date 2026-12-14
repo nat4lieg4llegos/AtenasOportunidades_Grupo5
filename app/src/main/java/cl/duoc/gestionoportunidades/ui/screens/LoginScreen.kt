@@ -57,7 +57,12 @@ import cl.duoc.gestionoportunidades.validacion.CampoLogin
 import cl.duoc.gestionoportunidades.viewmodels.LoginViewModel
 
 @Composable
-fun LoginScreen(alIngresar: () -> Unit, vm: LoginViewModel = viewModel()) {
+fun LoginScreen(
+    alIngresar: () -> Unit,
+    alRegistrarse: () -> Unit,
+    alRecuperar: () -> Unit,
+    vm: LoginViewModel = viewModel()
+) {
     val estado by vm.estado.collectAsStateWithLifecycle()
 
     LaunchedEffect(estado.autenticado) { if (estado.autenticado) alIngresar() }
@@ -154,6 +159,8 @@ fun LoginScreen(alIngresar: () -> Unit, vm: LoginViewModel = viewModel()) {
                                     Text("Ingresar", fontWeight = FontWeight.SemiBold)
                                 }
                             }
+                            TextButton(onClick = alRecuperar, modifier = Modifier.fillMaxWidth()) { Text("¿Olvidaste tu contraseña?") }
+                            TextButton(onClick = alRegistrarse, modifier = Modifier.fillMaxWidth()) { Text("¿No tienes cuenta? Crear cuenta") }
                         }
                     }
                 }
@@ -161,7 +168,7 @@ fun LoginScreen(alIngresar: () -> Unit, vm: LoginViewModel = viewModel()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     Text(
-                        "Cuentas ficticias de prueba: ejecutivo / Atenas2026 · supervisor / Atenas2026",
+                        "Cuentas de prueba (clave Atenas2026): admin · supervisor · ejecutivo · marketing",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 6.dp)
                     )

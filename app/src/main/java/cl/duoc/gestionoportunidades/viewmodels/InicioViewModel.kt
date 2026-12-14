@@ -12,10 +12,12 @@ import cl.duoc.gestionoportunidades.repository.EstadoSync
 import cl.duoc.gestionoportunidades.repository.OportunidadRepository
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 enum class TipoAlerta { ATRASADO, PROXIMO, SIN_CONTACTO }
@@ -39,7 +41,9 @@ class InicioViewModel @JvmOverloads constructor(
     private val auth: AuthRepository = AppContainer.auth(app)
 ) : AndroidViewModel(app) {
 
-    val estado: StateFlow<InicioUiState> = combine(repo.oportunidades, repo.sync) { lista, sync ->
+    private val refrescoUsuario = MutableStateFlow(0)
+
+    val estado: StateFlow<InicioUiState> = combine(repo.oportunidades, repo.sync, refrescoUsuario) { lista, sync, _ ->
         construirEstado(lista, LocalDate.now()).copy(sync = sync)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), InicioUiState(usuario = auth.usuarioActual()))
 
@@ -53,6 +57,8 @@ class InicioViewModel @JvmOverloads constructor(
     fun sincronizar() = repo.sincronizarEnSegundoPlano()
 
     fun cerrarSesion() = auth.cerrarSesion()
+
+    fun refrescarUsuario() = refrescoUsuario.update { it + 1 }
 
     private fun construirEstado(lista: List<Oportunidad>, hoy: LocalDate): InicioUiState {
         val alertas = buildList {

@@ -11,6 +11,14 @@ sealed class Screen(val route: String) {
 
     data object Feriados : Screen("feriados")
 
+    data object Registro : Screen("registro")
+
+    data object Recuperar : Screen("recuperar")
+
+    data object Perfil : Screen("perfil")
+
+    data object Usuarios : Screen("usuarios")
+
     data class Formulario(val id: Long = 0L) : Screen(RUTA_FORMULARIO) {
         override fun buildRoute(): String = route.replace("{$ARG_ID}", id.toString())
     }

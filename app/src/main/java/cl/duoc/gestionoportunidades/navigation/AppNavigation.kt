@@ -21,7 +21,11 @@ import cl.duoc.gestionoportunidades.ui.screens.InicioScreen
 import cl.duoc.gestionoportunidades.ui.screens.ListaScreen
 import cl.duoc.gestionoportunidades.ui.screens.LoginScreen
 import cl.duoc.gestionoportunidades.ui.screens.OportunidadFormScreen
+import cl.duoc.gestionoportunidades.ui.screens.PerfilScreen
+import cl.duoc.gestionoportunidades.ui.screens.RecuperarScreen
+import cl.duoc.gestionoportunidades.ui.screens.RegistroScreen
 import cl.duoc.gestionoportunidades.ui.screens.SeguimientoFormScreen
+import cl.duoc.gestionoportunidades.ui.screens.UsuariosScreen
 import cl.duoc.gestionoportunidades.viewmodels.MainViewModel
 
 private const val DURACION = 320
@@ -53,9 +57,23 @@ fun AppNavigation(
         popExitTransition = { slideOutOfContainer(SlideDirection.End, tween(DURACION)) + fadeOut(tween(DURACION)) }
     ) {
         composable(Screen.Login.route) {
-            LoginScreen(alIngresar = {
-                viewModel.navigateTo(Screen.Inicio, popUpTo = Screen.Login, inclusive = true)
-            })
+            LoginScreen(
+                alIngresar = { viewModel.navigateTo(Screen.Inicio, popUpTo = Screen.Login, inclusive = true) },
+                alRegistrarse = { viewModel.navigateTo(Screen.Registro) },
+                alRecuperar = { viewModel.navigateTo(Screen.Recuperar) }
+            )
+        }
+        composable(Screen.Registro.route) {
+            RegistroScreen(alVolver = { viewModel.navigateUp() })
+        }
+        composable(Screen.Recuperar.route) {
+            RecuperarScreen(alVolver = { viewModel.navigateUp() })
+        }
+        composable(Screen.Perfil.route) {
+            PerfilScreen(alVolver = { viewModel.navigateUp() })
+        }
+        composable(Screen.Usuarios.route) {
+            UsuariosScreen(alVolver = { viewModel.navigateUp() })
         }
         composable(Screen.Inicio.route) {
             InicioScreen(
@@ -63,6 +81,8 @@ fun AppNavigation(
                 alNueva = { viewModel.navigateTo(Screen.Formulario()) },
                 alAbrir = { viewModel.navigateTo(Screen.Detalle(it)) },
                 alVerFeriados = { viewModel.navigateTo(Screen.Feriados) },
+                alVerPerfil = { viewModel.navigateTo(Screen.Perfil) },
+                alVerUsuarios = { viewModel.navigateTo(Screen.Usuarios) },
                 alCerrarSesion = { viewModel.navigateTo(Screen.Login, popUpTo = Screen.Inicio, inclusive = true) }
             )
         }

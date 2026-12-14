@@ -24,7 +24,7 @@ object AppContainer {
 
     fun auth(context: Context): AuthRepository =
         authRepo ?: synchronized(this) {
-            authRepo ?: AuthRepository(SesionManager(context.applicationContext)).also { authRepo = it }
+            authRepo ?: AuthRepository(SesionManager(context.applicationContext), RetrofitInstance.usuariosApi).also { authRepo = it }
         }
 
     fun feriados(): FeriadoRepository =

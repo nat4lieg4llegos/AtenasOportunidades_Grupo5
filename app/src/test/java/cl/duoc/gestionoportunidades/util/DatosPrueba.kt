@@ -8,6 +8,7 @@ import java.time.LocalDate
 val USUARIO_DEMO = Usuario("ejecutivo", "Ejecutiva Demo", "Ejecutivo comercial", "Santiago Sur")
 val USUARIO_SUPERVISOR = Usuario("supervisor", "Supervisor Demo", "Supervisor comercial", "Región Metropolitana")
 val USUARIO_MARKETING = Usuario("marketing", "Marketing Demo", "Equipo de marketing", "Región Metropolitana")
+val USUARIO_ADMIN = Usuario("admin", "Administración Demo", "Administrador", "Región Metropolitana", id = 1, correo = "admin.demo@ejemplo.cl")
 
 fun oportunidadDePrueba(
     id: Long = 1,

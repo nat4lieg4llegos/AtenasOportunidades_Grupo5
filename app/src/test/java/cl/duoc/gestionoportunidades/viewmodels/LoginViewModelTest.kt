@@ -5,9 +5,9 @@ import cl.duoc.gestionoportunidades.repository.AuthRepository
 import cl.duoc.gestionoportunidades.util.ReglaDispatcherPrincipal
 import cl.duoc.gestionoportunidades.util.USUARIO_DEMO
 import cl.duoc.gestionoportunidades.validacion.CampoLogin
-import io.mockk.every
+import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
-import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -36,12 +36,12 @@ class LoginViewModelTest {
         val estado = vm.estado.value
         assertEquals(setOf(CampoLogin.USUARIO, CampoLogin.CONTRASENA), estado.errores.keys)
         assertEquals(1, estado.intentosFallidos)
-        verify(exactly = 0) { auth.iniciarSesion(any(), any()) }
+        coVerify(exactly = 0) { auth.iniciarSesion(any(), any()) }
     }
 
     @Test
     fun credencialesCorrectas_autenticanAlUsuario() = runTest(regla.dispatcher) {
-        every { auth.iniciarSesion("ejecutivo", "Atenas2026") } returns USUARIO_DEMO
+        coEvery { auth.iniciarSesion("ejecutivo", "Atenas2026") } returns USUARIO_DEMO
         val vm = LoginViewModel(app, auth)
         vm.onUsuario("ejecutivo")
         vm.onContrasena("Atenas2026")
@@ -56,7 +56,7 @@ class LoginViewModelTest {
 
     @Test
     fun credencialesIncorrectas_muestranErrorGeneral() = runTest(regla.dispatcher) {
-        every { auth.iniciarSesion(any(), any()) } returns null
+        coEvery { auth.iniciarSesion(any(), any()) } returns null
         val vm = LoginViewModel(app, auth)
         vm.onUsuario("ejecutivo")
         vm.onContrasena("OtraClave99")

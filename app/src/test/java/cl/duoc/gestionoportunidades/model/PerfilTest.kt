@@ -1,6 +1,7 @@
 package cl.duoc.gestionoportunidades.model
 
 import cl.duoc.gestionoportunidades.data.model.Perfil
+import cl.duoc.gestionoportunidades.util.USUARIO_ADMIN
 import cl.duoc.gestionoportunidades.util.USUARIO_DEMO
 import cl.duoc.gestionoportunidades.util.USUARIO_MARKETING
 import cl.duoc.gestionoportunidades.util.USUARIO_SUPERVISOR
@@ -10,6 +11,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PerfilTest {
+
+    @Test
+    fun administrador_esElUnicoQueGestionaUsuarios() {
+        assertEquals(Perfil.ADMINISTRADOR, USUARIO_ADMIN.permisos)
+        assertTrue(USUARIO_ADMIN.permisos.puedeGestionarUsuarios)
+        assertFalse(USUARIO_SUPERVISOR.permisos.puedeGestionarUsuarios)
+        assertFalse(USUARIO_DEMO.permisos.puedeGestionarUsuarios)
+        assertFalse(USUARIO_MARKETING.permisos.puedeGestionarUsuarios)
+    }
 
     @Test
     fun supervisor_puedeHacerTodo() {
